@@ -6,13 +6,28 @@ const LIMIT = 5_000_000;
 @Component({
   template: `
     <h2>Progress events</h2>
-    <p>
-      The worker exposes an RxJS <code>Subject</code> decorated with <code>&#64;Subscribable()</code>. The app observes
-      it with <code>client.observe()</code> and writes each value into a signal.
+    <p class="lead">
+      A long job should tell the user how far it is. The worker pushes progress updates while it computes, and the UI
+      shows them live, because the main thread is free to render them.
     </p>
-    <button (click)="run()" [disabled]="busy()">Start</button>
-    <progress max="100" [value]="progress()"></progress>
-    <p>{{ result() }}</p>
+    <section class="card">
+      <div class="big-number">{{ progress() }}<small>%</small></div>
+      <progress max="100" [value]="progress()"></progress>
+      <button (click)="run()" [disabled]="busy()">{{ busy() ? 'Counting primes…' : 'Start' }}</button>
+      <p>{{ result() }}</p>
+    </section>
+    <section class="callout">
+      <h3>What is happening?</h3>
+      <p>
+        The worker exposes an RxJS <code>Subject</code> decorated with <code>&#64;Subscribable()</code>. The app
+        observes it with <code>client.observe()</code> and writes each value into a signal. Every value crosses the
+        thread boundary as a message, so the worker only emits when the percentage actually changes.
+      </p>
+      <p>
+        Try the same on the main thread and the bar would jump from 0 to 100 at the end: the browser cannot paint while
+        the loop runs, no matter how often you update the value.
+      </p>
+    </section>
   `,
 })
 export default class Progress {
