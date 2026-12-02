@@ -57,6 +57,9 @@ interface Run extends FrameStats {
         </section>
       }
     </div>
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
 
     <section class="callout">
       <h3>What is happening?</h3>
@@ -98,21 +101,29 @@ export default class HeavyWork {
   ];
   protected readonly running = signal<Where | undefined>(undefined);
   protected readonly runs = signal<Partial<Record<Where, Run>>>({});
+  protected readonly error = signal('');
   private readonly meter = viewChild.required(FrameMeter);
   private readonly client = injectAppWorker();
 
   protected async run(where: Where): Promise<void> {
     this.running.set(where);
-    if (where === 'worker') await this.client.connect();
-    // Let the "Running…" state render before the main thread may block.
-    await nextFrame();
-    this.meter().startRecording();
-    const start = performance.now();
-    const primes = where === 'main' ? countPrimes(LIMIT) : await this.client.call(w => w.countPrimes(LIMIT));
-    const ms = Math.round(performance.now() - start);
-    // The frozen frame is only measured once the browser gets to paint again.
-    await nextFrame();
-    this.runs.update(runs => ({ ...runs, [where]: { primes, ms, ...this.meter().stopRecording() } }));
-    this.running.set(undefined);
+    this.error.set('');
+    try {
+      if (where === 'worker') await this.client.connect();
+      // Let the "Running…" state render before the main thread may block.
+      await nextFrame();
+      this.meter().startRecording();
+      const start = performance.now();
+      const primes = where === 'main' ? countPrimes(LIMIT) : await this.client.call(w => w.countPrimes(LIMIT));
+      const ms = Math.round(performance.now() - start);
+      // The frozen frame is only measured once the browser gets to paint again.
+      await nextFrame();
+      this.runs.update(runs => ({ ...runs, [where]: { primes, ms, ...this.meter().stopRecording() } }));
+    } catch (error) {
+      this.meter().stopRecording();
+      this.error.set(`The run failed: ${(error as Error)?.message ?? JSON.stringify(error)}`);
+    } finally {
+      this.running.set(undefined);
+    }
   }
 }

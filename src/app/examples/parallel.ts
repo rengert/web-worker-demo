@@ -99,13 +99,16 @@ export default class Parallel {
     this.busy.set(true);
     const jobs: Job[] = [];
     const start = performance.now();
-    await work(async (lane, fn) => {
-      const jobStart = Math.round(performance.now() - start);
-      await fn();
-      jobs.push({ lane, start: jobStart, end: Math.round(performance.now() - start) });
-    });
-    const run = { label, ms: Math.round(performance.now() - start), jobs };
-    this.runs.update(runs => [...runs.filter(r => r.label !== label), run]);
-    this.busy.set(false);
+    try {
+      await work(async (lane, fn) => {
+        const jobStart = Math.round(performance.now() - start);
+        await fn();
+        jobs.push({ lane, start: jobStart, end: Math.round(performance.now() - start) });
+      });
+      const run = { label, ms: Math.round(performance.now() - start), jobs };
+      this.runs.update(runs => [...runs.filter(r => r.label !== label), run]);
+    } finally {
+      this.busy.set(false);
+    }
   }
 }

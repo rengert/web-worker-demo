@@ -9,8 +9,15 @@ export interface FrameStats {
   jankyFrames: number;
 }
 
-/** Waits until the browser has painted the next frame. */
-export const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
+/**
+ * Waits until the browser has painted the next frame.
+ * The timeout covers hidden tabs, where requestAnimationFrame does not fire.
+ */
+export const nextFrame = () =>
+  new Promise(resolve => {
+    requestAnimationFrame(resolve);
+    setTimeout(resolve, 200);
+  });
 
 /**
  * A JavaScript-driven animation plus a live frame-time chart.
