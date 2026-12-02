@@ -6,6 +6,8 @@ Runnable examples for [`@wbds/angular-web-worker`](https://www.npmjs.com/package
 
 Built with Angular 22 (zoneless, standalone, signals) and `@wbds/angular-web-worker` 22.
 
+The demo is available in English and German. The language is part of the URL (`/en/heavy-work`, `/de/heavy-work`), and every page is prerendered at build time (`outputMode: "static"`) with its own `lang`, title, description, canonical and `hreflang` links, so search engines get real HTML on GitHub Pages. Texts live next to each page in a small `en`/`de` dictionary.
+
 ## Examples
 
 Each example is one route and one file in [`src/app/examples`](src/app/examples). All of them use the same worker, [`src/app/app-worker.ts`](src/app/app-worker.ts).

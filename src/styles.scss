@@ -373,3 +373,27 @@ app-frame-meter {
 .steps li {
   margin-bottom: 0.5rem;
 }
+
+/* Header with language switch */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+nav.lang-switch {
+  margin: 0;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  a {
+    border: 0;
+    border-radius: 0;
+    padding: 0.2rem 0.75rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+}

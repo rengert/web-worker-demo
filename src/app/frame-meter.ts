@@ -1,6 +1,34 @@
-import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
+import {
+  afterNextRender,
+  Component,
+  computed,
+  DestroyRef,
+  ElementRef,
+  inject,
+  input,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { Lang } from './i18n';
 
 const HISTORY = 180;
+
+const T = {
+  en: {
+    last: 'last frame',
+    chart: 'Frame times of the last three seconds',
+    ok: 'smooth',
+    warn: 'stutter',
+    bad: 'frozen',
+  },
+  de: {
+    last: 'letzter Frame',
+    chart: 'Frame-Zeiten der letzten drei Sekunden',
+    ok: 'flüssig',
+    warn: 'ruckelt',
+    bad: 'eingefroren',
+  },
+};
 
 export interface FrameStats {
   /** Longest gap between two animation frames, in ms. */
@@ -31,17 +59,20 @@ export const nextFrame = () =>
       <div class="track"><div #ball class="ball"></div></div>
       <div class="fps" [class.bad]="fps() < 30">
         <strong>{{ fps() }}</strong> fps
-        <small>last frame {{ lastFrame() }} ms</small>
+        <small>{{ t().last }} {{ lastFrame() }} ms</small>
       </div>
     </div>
-    <canvas #chart class="chart" aria-label="Frame times of the last three seconds"></canvas>
+    <canvas #chart class="chart" [attr.aria-label]="t().chart"></canvas>
     <div class="legend">
-      <span class="ok">&lt; 20 ms smooth</span><span class="warn">&lt; 50 ms stutter</span
-      ><span class="bad">&ge; 50 ms frozen</span>
+      <span class="ok">&lt; 20 ms {{ t().ok }}</span
+      ><span class="warn">&lt; 50 ms {{ t().warn }}</span
+      ><span class="bad">&ge; 50 ms {{ t().bad }}</span>
     </div>
   `,
 })
 export class FrameMeter {
+  readonly lang = input<Lang>('en');
+  protected readonly t = computed(() => T[this.lang()]);
   protected readonly fps = signal(60);
   protected readonly lastFrame = signal(16);
   private readonly ball = viewChild.required<ElementRef<HTMLElement>>('ball');
@@ -51,7 +82,10 @@ export class FrameMeter {
 
   constructor() {
     let frame = 0;
+    const destroyRef = inject(DestroyRef);
+    // Browser only: during prerendering there is no requestAnimationFrame.
     afterNextRender(() => {
+      destroyRef.onDestroy(() => cancelAnimationFrame(frame));
       let last = performance.now();
       let fpsCount = 0;
       let fpsStart = last;
@@ -79,7 +113,6 @@ export class FrameMeter {
       };
       frame = requestAnimationFrame(tick);
     });
-    inject(DestroyRef).onDestroy(() => cancelAnimationFrame(frame));
   }
 
   startRecording(): void {
