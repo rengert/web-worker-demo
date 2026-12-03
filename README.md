@@ -6,18 +6,21 @@ Runnable examples for [`@wbds/angular-web-worker`](https://www.npmjs.com/package
 
 Built with Angular 22 (zoneless, standalone, signals) and `@wbds/angular-web-worker` 22.
 
+The demo is available in English and German. The language is part of the URL (`/en/heavy-work`, `/de/heavy-work`), and every page is prerendered at build time (`outputMode: "static"`) with its own `lang`, title, description, canonical and `hreflang` links, so search engines get real HTML on GitHub Pages. Texts live next to each page in a small `en`/`de` dictionary.
+
 ## Examples
 
 Each example is one route and one file in [`src/app/examples`](src/app/examples). All of them use the same worker, [`src/app/app-worker.ts`](src/app/app-worker.ts).
 
-| Example                                          | Shows                                                     | Library feature                           |
-| ------------------------------------------------ | --------------------------------------------------------- | ----------------------------------------- |
-| [Heavy work](src/app/examples/heavy-work.ts)     | The same CPU-heavy job on the main thread and in a worker | `@Callable()`, `client.call()`            |
-| [Parallel workers](src/app/examples/parallel.ts) | Four workers at once vs. four jobs in one worker          | one `WorkerClient` per worker             |
-| [Progress events](src/app/examples/progress.ts)  | A progress bar fed by the worker                          | `@Subscribable()`, `client.observe()`     |
-| [Worker state](src/app/examples/state.ts)        | Reading and writing a value that lives in the worker      | `@Accessable()`, `client.get()` / `set()` |
-| [Error handling](src/app/examples/errors.ts)     | An exception in the worker rejects the call in the app    | error serialization                       |
-| [In-app fallback](src/app/examples/fallback.ts)  | The same worker class running without a worker            | `createClient(AppWorker, true)`           |
+| Example                                          | Shows                                                                          | Library feature                           |
+| ------------------------------------------------ | ------------------------------------------------------------------------------ | ----------------------------------------- |
+| [Why workers?](src/app/examples/why.ts)          | Intro: main thread, frame budget, when a worker helps                          | overview of the API                       |
+| [Heavy work](src/app/examples/heavy-work.ts)     | The same CPU-heavy job on the main thread and in a worker, with live fps meter | `@Callable()`, `client.call()`            |
+| [Parallel workers](src/app/examples/parallel.ts) | Four workers at once vs. four jobs in one worker                               | one `WorkerClient` per worker             |
+| [Progress events](src/app/examples/progress.ts)  | A progress bar fed by the worker                                               | `@Subscribable()`, `client.observe()`     |
+| [Worker state](src/app/examples/state.ts)        | Reading and writing a value that lives in the worker                           | `@Accessable()`, `client.get()` / `set()` |
+| [Error handling](src/app/examples/errors.ts)     | An exception in the worker rejects the call in the app                         | error serialization                       |
+| [In-app fallback](src/app/examples/fallback.ts)  | The same worker class running without a worker                                 | `createClient(AppWorker, true)`           |
 
 ## Run it locally
 

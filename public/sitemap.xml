@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Keep in sync with `examples` in src/app/app.routes.ts. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://rengert.github.io/web-worker-demo/en/why/</loc></url>
+  <url><loc>https://rengert.github.io/web-worker-demo/de/why/</loc></url>
+  <url><loc>https://rengert.github.io/web-worker-demo/en/heavy-work/</loc></url>
+  <url><loc>https://rengert.github.io/web-worker-demo/de/heavy-work/</loc></url>
+  <url><loc>https://rengert.github.io/web-worker-demo/en/parallel/</loc></url>
+  <url><loc>https://rengert.github.io/web-worker-demo/de/parallel/</loc></url>
+  <url><loc>https://rengert.github.io/web-worker-demo/en/progress/</loc></url>
+  <url><loc>https://rengert.github.io/web-worker-demo/de/progress/</loc></url>
+  <url><loc>https://rengert.github.io/web-worker-demo/en/state/</loc></url>
+  <url><loc>https://rengert.github.io/web-worker-demo/de/state/</loc></url>
+  <url><loc>https://rengert.github.io/web-worker-demo/en/errors/</loc></url>
+  <url><loc>https://rengert.github.io/web-worker-demo/de/errors/</loc></url>
+  <url><loc>https://rengert.github.io/web-worker-demo/en/fallback/</loc></url>
+  <url><loc>https://rengert.github.io/web-worker-demo/de/fallback/</loc></url>
+</urlset>
