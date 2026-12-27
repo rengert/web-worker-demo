@@ -471,10 +471,12 @@ nav.lang-switch {
   }
   .gantt {
     h3 {
-      font-size: 1rem;
+      font-size: 0.95rem;
     }
     .badge {
-      margin-left: 0.25rem;
+      margin-left: 0;
+      font-size: 0.75rem;
+      white-space: nowrap;
     }
     .lane-label {
       width: 4rem;
