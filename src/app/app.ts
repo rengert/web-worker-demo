@@ -35,13 +35,13 @@ import { isLang, Lang, langs } from './i18n';
           class in a web worker and call it like a normal service.
         </p>
       }
-      <nav class="examples">
+      <nav #nav class="examples">
         @for (example of examples; track example.path) {
           <a
             #link
             [routerLink]="['/', lang(), example.path]"
             routerLinkActive="active"
-            (isActiveChange)="$event && link.scrollIntoView?.({ block: 'nearest', inline: 'center' })"
+            (isActiveChange)="$event && center(nav, link)"
             >{{ example.title[lang()] }}</a
           >
         }
@@ -74,6 +74,11 @@ export class App {
 
   /** Phones show the intro only here, so the examples start at the top of the screen. */
   protected readonly onStartPage = computed(() => this.url().includes('/why'));
+
+  /** Swipes the link into view on phones. scrollIntoView would also move the page vertically, e.g. on reload. */
+  protected center(nav: HTMLElement, link: HTMLElement): void {
+    nav.scrollLeft = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
+  }
 
   /** The current page in another language. */
   protected switchTo(lang: Lang): string {
