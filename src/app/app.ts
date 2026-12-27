@@ -9,7 +9,7 @@ import { isLang, Lang, langs } from './i18n';
   selector: 'app-root',
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
   template: `
-    <header>
+    <header [class.compact]="!onStartPage()">
       <div class="topbar">
         <p class="eyebrow">Angular &middot; Web Workers &middot; Zoneless</p>
         <nav class="lang-switch" [attr.aria-label]="lang() === 'de' ? 'Sprache' : 'Language'">
@@ -37,7 +37,13 @@ import { isLang, Lang, langs } from './i18n';
       }
       <nav class="examples">
         @for (example of examples; track example.path) {
-          <a [routerLink]="['/', lang(), example.path]" routerLinkActive="active">{{ example.title[lang()] }}</a>
+          <a
+            #link
+            [routerLink]="['/', lang(), example.path]"
+            routerLinkActive="active"
+            (isActiveChange)="$event && link.scrollIntoView?.({ block: 'nearest', inline: 'center' })"
+            >{{ example.title[lang()] }}</a
+          >
         }
       </nav>
     </header>
@@ -65,6 +71,9 @@ export class App {
     const first = this.url().split(/[/?#]/)[1];
     return isLang(first) ? first : 'en';
   });
+
+  /** Phones show the intro only here, so the examples start at the top of the screen. */
+  protected readonly onStartPage = computed(() => this.url().includes('/why'));
 
   /** The current page in another language. */
   protected switchTo(lang: Lang): string {
