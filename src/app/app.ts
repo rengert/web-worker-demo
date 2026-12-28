@@ -9,7 +9,7 @@ import { isLang, Lang, langs } from './i18n';
   selector: 'app-root',
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
   template: `
-    <header>
+    <header [class.compact]="!onStartPage()">
       <div class="topbar">
         <p class="eyebrow">Angular &middot; Web Workers &middot; Zoneless</p>
         <nav class="lang-switch" [attr.aria-label]="lang() === 'de' ? 'Sprache' : 'Language'">
@@ -35,9 +35,15 @@ import { isLang, Lang, langs } from './i18n';
           class in a web worker and call it like a normal service.
         </p>
       }
-      <nav class="examples">
+      <nav #nav class="examples">
         @for (example of examples; track example.path) {
-          <a [routerLink]="['/', lang(), example.path]" routerLinkActive="active">{{ example.title[lang()] }}</a>
+          <a
+            #link
+            [routerLink]="['/', lang(), example.path]"
+            routerLinkActive="active"
+            (isActiveChange)="$event && center(nav, link)"
+            >{{ example.title[lang()] }}</a
+          >
         }
       </nav>
     </header>
@@ -65,6 +71,14 @@ export class App {
     const first = this.url().split(/[/?#]/)[1];
     return isLang(first) ? first : 'en';
   });
+
+  /** Phones show the intro only here, so the examples start at the top of the screen. */
+  protected readonly onStartPage = computed(() => this.url().includes('/why'));
+
+  /** Swipes the link into view on phones. scrollIntoView would also move the page vertically, e.g. on reload. */
+  protected center(nav: HTMLElement, link: HTMLElement): void {
+    nav.scrollLeft = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
+  }
 
   /** The current page in another language. */
   protected switchTo(lang: Lang): string {

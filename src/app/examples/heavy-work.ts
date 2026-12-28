@@ -84,12 +84,12 @@ const T = {
     <app-frame-meter [lang]="lang()" />
     <input class="typing" [placeholder]="t().typing" />
 
-    <div class="versus">
+    <div class="versus side-by-side">
       @for (where of sides; track where) {
         @let side = t().sides[where];
         <section class="card" [class.worker]="where === 'worker'" [class.running]="running() === where">
           <h3>{{ side.title }}</h3>
-          <p>{{ side.text }}</p>
+          <p class="side-text">{{ side.text }}</p>
           <button (click)="run(where)" [disabled]="running()">
             {{ running() === where ? t().running : side.button }}
           </button>
